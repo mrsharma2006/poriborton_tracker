@@ -221,7 +221,7 @@ function Dashboard() {
               <Activity className="w-6 h-6" />
             </div>
             <div className="min-w-0">
-              <h1 className="text-lg md:text-xl font-bold tracking-tight text-slate-100 truncate">PORIBORTON TRACKER</h1>
+              <h1 className="text-lg md:text-xl font-bold tracking-tight text-slate-100 truncate">PORIBORTON WATCH</h1>
             </div>
           </div>
           <div className="w-full md:w-auto overflow-x-auto whitespace-nowrap hide-scrollbar">
