@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "Demand": {
+      "title": "Demand",
+      "description": "A specific demand to be tracked.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The text of the demand."
+        },
+        "order": {
+          "type": "number",
+          "description": "Ordering or index."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["text", "createdAt"]
+    },
+    "Update": {
+      "title": "Demand Update",
+      "description": "Represents an addition or subtraction of a point for a specific demand.",
+      "type": "object",
+      "properties": {
+        "demandId": {
+          "type": "string",
+          "description": "The ID of the demand this update belongs to."
+        },
+        "demandIndex": {
+          "type": "number",
+          "description": "Legacy index for backward compatibility."
+        },
+        "points": {
+          "type": "number",
+          "description": "Points added or removed (e.g., 1 or -1)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Reason for the point change."
+        },
+        "proofUrl": {
+          "type": "string",
+          "description": "Link to a news article."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["points", "description", "proofUrl", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/demands/{demandId}": {
+      "schema": {
+        "$ref": "#/entities/Demand"
+      },
+      "description": "Stores the tracking demands."
+    },
+    "/updates/{updateId}": {
+      "schema": {
+        "$ref": "#/entities/Update"
+      },
+      "description": "Stores all the history of updates for the demands."
+    }
+  }
+}

@@ -1,0 +1,20 @@
+export const DEMANDS = [
+  "The former Pishi-Bhaipo regime must be held fully accountable under the rule of law for its corruption, abuse of power, and prolonged misgovernance.",
+  "Justice must finally be delivered for Abhaya.",
+  "Punish those responsible for the Saradha financial scam.",
+  "The accused in the Narada sting operation must face punishment.",
+  "Those who sold government jobs must be punished for their corruption.",
+  "The long-overdue Dearness Allowance must be paid in accordance with the Supreme Court's directive.",
+  "All vacant government posts must be filled through a fair and transparent recruitment process.",
+  "Employees must receive Dearness Allowance at central government rates.",
+  "The closed schools of Bengal must be reopened and made fully functional.",
+  "Colleges and universities must regain a truly democratic academic environment, free from political interference.",
+  "Student union elections must be restored in colleges and universities.",
+  "Constitutional governance and the rule of law must be re-established.",
+  "The fundamental right to freedom of expression must remain protected.",
+  "Safeguard communal harmony, mutual respect, and the spirit of peaceful coexistence among all communities, ensuring that Bengal's tradition of unity in diversity remains strong and uncompromised.",
+  "Bengal's literary and cultural heritage must remain safeguarded.",
+  "Bengal must continue to walk the path shown by Raja Ram Mohan Roy, Ishwar Chandra Vidyasagar, Henry Derozio, Rabindranath Tagore, Kazi Nazrul Islam, Swami Vivekananda, Netaji Subhas Chandra Bose, and other great visionaries.",
+  "The legacy and dignity of Bengal's world-renowned intellectuals and reformers must continue to be upheld.",
+  "Deliver justice for Tapan Dutta, Barun Biswas, Sudipto Gupta, Sagar Ghosh, Anis Khan, and countless others whose killers still remain unpunished."
+];

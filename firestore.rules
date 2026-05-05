@@ -1,0 +1,90 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEditor() {
+      // Only the specific user account is allowed to write
+      return isSignedIn() && request.auth.token.email == 'mrsharma2006@bengaltracker.app';
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+    
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidUpdate(data) {
+      return data.keys().hasAll(['points', 'description', 'proofUrl', 'createdAt']) &&
+             (data.keys().hasAny(['demandId', 'demandIndex'])) &&
+             data.points is number &&
+             data.description is string && data.description.size() <= 1000 &&
+             data.proofUrl is string && data.proofUrl.size() <= 500 &&
+             (data.keys().hasAny(['demandId']) ? data.demandId is string : true) &&
+             (data.keys().hasAny(['demandIndex']) ? data.demandIndex is number : true);
+    }
+    
+    function isValidUpdateUpdate(data) {
+       return data.keys().hasAll(['points', 'description', 'proofUrl', 'createdAt', 'updatedAt']) &&
+             (data.keys().hasAny(['demandId', 'demandIndex'])) &&
+             data.points is number &&
+             data.description is string && data.description.size() <= 1000 &&
+             data.proofUrl is string && data.proofUrl.size() <= 500 &&
+             data.updatedAt == request.time &&
+             (data.keys().hasAny(['demandId']) ? data.demandId is string : true) &&
+             (data.keys().hasAny(['demandIndex']) ? data.demandIndex is number : true);
+    }
+
+    function isValidDemand(data) {
+      return data.keys().hasAll(['text', 'createdAt']) &&
+             data.text is string && data.text.size() > 0 && data.text.size() <= 2000 &&
+             data.createdAt == request.time &&
+             (data.keys().hasAny(['order']) ? data.order is number : true);
+    }
+
+    match /demands/{demandId} {
+      allow read, list: if true;
+      allow create: if isEditor() && isValidId(demandId) && isValidDemand(incoming());
+      allow update: if isEditor() && isValidId(demandId) &&
+                    incoming().diff(existing()).affectedKeys().hasOnly(['text', 'order']) &&
+                    (incoming().keys().hasAny(['text']) ? incoming().text is string && incoming().text.size() <= 2000 : true) &&
+                    (incoming().keys().hasAny(['order']) ? incoming().order is number : true) &&
+                    incoming().createdAt == existing().createdAt;
+      allow delete: if isEditor() && isValidId(demandId);
+    }
+
+    match /updates/{updateId} {
+      // Anyone can read the updates to see the score and history
+      allow read: if isValidId(updateId);
+      allow list: if true;
+
+      // Only the specific editor can create, update, or delete
+      allow create: if isEditor()
+                    && isValidId(updateId)
+                    && isValidUpdate(incoming());
+
+      allow update: if isEditor()
+                    && isValidId(updateId)
+                    && isValidUpdateUpdate(incoming())
+                    && incoming().diff(existing()).affectedKeys().hasOnly(['points', 'description', 'proofUrl', 'updatedAt'])
+                    && incoming().createdAt == existing().createdAt;
+
+      allow delete: if isEditor() && isValidId(updateId);
+    }
+  }
+}
